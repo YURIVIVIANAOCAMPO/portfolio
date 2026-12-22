@@ -1,30 +1,43 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+  ],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://d36ukgikzry0f2.cloudfront.net'),
+  metadataBase: new URL("https://d36ukgikzry0f2.cloudfront.net"),
   title: {
-    default: "Viviana Ocampo | Fullstack Developer & Data Strategist",
-    template: "%s | Viviana Ocampo"
+    default: "Viviana Ocampo Baracaldo | Senior Full Stack Engineer",
+    template: "%s | Viviana Ocampo",
   },
-  description: "Desarrolladora Fullstack experta en React, Node.js y Estrategia de Datos. Transformo necesidades de negocio en productos escalables con enfoque en ROI y eficiencia técnica.",
+  description:
+    "Desarrolladora Full Stack Senior especializada en Java, Spring Boot, Vue.js, React, Next.js y Python. Arquitectura hexagonal, microservicios y aplicaciones escalables en producción.",
   keywords: [
-    "Fullstack Developer", "Data Strategist", "Growth Marketing Specialist", 
-    "React Expert", "Next.js Solutions", "Node.js Architecture", "PostgreSQL",
-    "Business Intelligence Dashboard", "Cloud Architecture AWS", "Viviana Ocampo Baracaldo",
-    "Desarrollo de Software Colombia", "Consultoría Tech"
+    "Viviana Ocampo Baracaldo",
+    "Senior Full Stack Engineer",
+    "Java",
+    "Spring Boot",
+    "Vue.js",
+    "React",
+    "Next.js",
+    "Python",
+    "Arquitectura Hexagonal",
+    "Microservicios",
+    "Microfrontends",
+    "Desarrollo de Software Colombia",
   ],
   authors: [{ name: "Viviana Ocampo Baracaldo" }],
-  creator: "Viviana Ocampo",
-  publisher: "Viviana Ocampo",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
+  creator: "Viviana Ocampo Baracaldo",
   openGraph: {
-    title: "Viviana Ocampo | Fullstack Developer & Data Strategist",
-    description: "Soluciones tecnológicas escalables con enfoque en datos y resultados de negocio.",
+    title: "Viviana Ocampo Baracaldo | Senior Full Stack Engineer",
+    description:
+      "Portafolio profesional: experiencia actual, arquitectura de microservicios y proyectos desplegados en vivo en GitHub Pages, Vercel y AWS.",
     url: "/",
     siteName: "Viviana Ocampo Portfolio",
     images: [
@@ -32,46 +45,64 @@ export const metadata: Metadata = {
         url: "/porfolio.png",
         width: 1200,
         height: 630,
-        alt: "Viviana Ocampo Professional Portfolio",
+        alt: "Portafolio profesional de Viviana Ocampo Baracaldo",
       },
     ],
-    locale: "es_ES",
+    locale: "es_CO",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Viviana Ocampo | Fullstack Dev & Data",
-    description: "Transformando datos en productos digitales de alto impacto.",
+    title: "Viviana Ocampo | Senior Full Stack Engineer",
+    description: "Java · Spring Boot · Vue.js · React · Next.js · Python",
     images: ["/porfolio.png"],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Viviana Ocampo Baracaldo",
-  "url": "https://d36ukgikzry0f2.cloudfront.net",
-  "image": "https://d36ukgikzry0f2.cloudfront.net/porfolio.png",
-  "jobTitle": "Fullstack Developer & Data Strategist",
-  "sameAs": [
-    "https://linkedin.com/in/viviana-ocampo", // Ajustar si es necesario
-    "https://github.com/YURIVIVIANAOCAMPO"
+  name: "Viviana Ocampo Baracaldo",
+  url: "https://d36ukgikzry0f2.cloudfront.net",
+  jobTitle: "Senior Full Stack Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bogotá",
+    addressCountry: "CO",
+  },
+  sameAs: [
+    "https://www.linkedin.com/in/viviana-ocampo-baracaldo-a1581785",
+    "https://github.com/YURIVIVIANAOCAMPO",
   ],
-  "knowsAbout": ["Fullstack Development", "Data Strategy", "React", "Next.js", "Growth Marketing", "Business Intelligence"]
+  knowsAbout: [
+    "Java",
+    "Spring Boot",
+    "Vue.js",
+    "React",
+    "Next.js",
+    "Python",
+    "Hexagonal Architecture",
+    "Microservices",
+    "PostgreSQL",
+    "Docker",
+  ],
 };
 
-import Analytics from "../components/Analytics";
+const themeScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -79,28 +110,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-        
-        {/* Manual OG Tags Fail-safe */}
-        <meta property="og:title" content="Viviana Ocampo | Fullstack Developer & Data Strategist" />
-        <meta property="og:description" content="Desarrolladora Fullstack experta en React, Node.js y Estrategia de Datos." />
-        <meta property="og:image" content="https://d36ukgikzry0f2.cloudfront.net/porfolio.png" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://d36ukgikzry0f2.cloudfront.net/porfolio.png" />
-
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>
-        <Analytics />
+      <body className="font-sans antialiased selection:bg-emerald-500/20 selection:text-emerald-700 dark:selection:text-emerald-300">
         {children}
       </body>
     </html>
