@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://d36ukgikzry0f2.cloudfront.net"),
+  metadataBase: new URL("https://yurivivianaocampo.github.io/portfolio/"),
   title: {
     default: "Viviana Ocampo Baracaldo | Senior Full Stack Engineer",
     template: "%s | Viviana Ocampo",
@@ -67,7 +67,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Viviana Ocampo Baracaldo",
-  url: "https://d36ukgikzry0f2.cloudfront.net",
+  url: "https://yurivivianaocampo.github.io/portfolio/",
   jobTitle: "Senior Full Stack Engineer",
   address: {
     "@type": "PostalAddress",
